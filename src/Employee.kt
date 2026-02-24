@@ -4,6 +4,7 @@ class Employee(
     salary: Int,
     yearsOfExperience: Int
 ) : ReportGenerator {
+    var currentTask: Task? = null
     var fullName: String = fullName
         get() = field
     var position: String = position
@@ -31,10 +32,21 @@ class Employee(
     override fun generateReport(): String {
         return "Данные о сотруднике\n ФИО: $fullName\n Должность: $position\n Зарплата: $salary\n Опыт работы: $yearsOfExperience"
     }
+    fun assignTask(newTask: Task){
+        val c = currentTask
+        if (c != null && !c.isCompleted){
+            println("Сотрудник уже занят задачей ${c.title}")
+        }else{
+            currentTask = newTask
+            println("Задача ${newTask.title} назначена")
+        }
+    }
 }
 
 fun main() {
     val employee = Employee("Пупкин Виктор Степанович", "Продавец", 15000, 3)
+    val task1 = Task("Cooking","Do some works",Priority.medium)
+    val task2 = Task("Play board games","Play Dungeons and Dogs",Priority.low)
     println("Данные сотрудника:")
     println("ФИО: ${employee.fullName}")
     println("Должность: ${employee.position}")
@@ -46,4 +58,10 @@ fun main() {
     employee.yearsOfExperience = 100
     println("Зарплата: ${employee.salary}")
     println("Опыт работы: ${employee.yearsOfExperience}")
+    println()
+    val developmentDepartment = DevelopmentDepartment()
+    println(developmentDepartment.generateReport())
+    println()
+    employee.assignTask(task1)
+    employee.assignTask(task2)
 }
