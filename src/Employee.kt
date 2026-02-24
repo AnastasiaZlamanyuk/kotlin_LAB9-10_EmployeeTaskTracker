@@ -1,6 +1,45 @@
-class Employee {
-    private var fullName: String = ""
-    private var position: String = ""
-    private var salary: Int = 0
-    private var yearsOfExperience: Int = 0
+class Employee(
+    fullName: String,
+    position: String,
+    salary: Int,
+    yearsOfExperience: Int
+) {
+    var fullName: String = fullName
+        get() = field
+    var position: String = position
+        get() = field
+    var salary: Int = salary
+        get() = field
+        set(value) {
+            if (value < 0) {
+                println("Вы ввели отрицательное число -> значение стало 0")
+                field = 0
+            } else {
+                field = value
+            }
+        }
+    var yearsOfExperience: Int = yearsOfExperience
+        get() = field
+        set(value) {
+            if (value > 50) {
+                field = 50
+            } else {
+                field = value
+            }
+        }
+}
+
+fun main() {
+    val employee = Employee("Пупкин Виктор Степанович", "Продавец", 15000, 3)
+    println("Данные сотрудника:")
+    println("ФИО: ${employee.fullName}")
+    println("Должность: ${employee.position}")
+    println("Зарплата: ${employee.salary}")
+    println("Опыт работы: ${employee.yearsOfExperience}")
+    println()
+    println("Проверка с неккоректными данными")
+    employee.salary = -200000
+    employee.yearsOfExperience = 100
+    println("Зарплата: ${employee.salary}")
+    println("Опыт работы: ${employee.yearsOfExperience}")
 }
